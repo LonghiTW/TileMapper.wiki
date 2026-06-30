@@ -5,7 +5,7 @@
 | `enabled`              | `boolean`  | N \[`true`\]            | Master toggle. Set to `false` to disable all tile processing without unloading the plugin.         |
 | `active_blockset`      | `String`   | N \[`Default`\]         | Active colour-palette blockset. (See [Blockset wiki](https://github.com/LonghiTW/TileMapper/wiki/Blockset)) |
 | `active_source`        | `String`   | N \[`osm`\]             | Key of the default tile source (must match one of the keys under `tile_sources:`).                 |
-| `tile_sources`         | `map`      | Y                      | Map of named tile source definitions. Each key is the source name; value is a table below.        |
+| `tile_sources`         | `map`      | N \[`osm`, `bing`, `yandex`, `tw`\] | Map of named tile source definitions. Each key is the source name; value is a table below.        |
 | `max_concurrent_requests` | `int`   | N \[`2`\]              | Max simultaneous HTTP requests to tile servers.                                                    |
 | `cache_size`           | `int`      | N \[`1000`\]            | In-memory tile cache size (number of tiles).                                                       |
 | `surface_block_mask`   | `boolean`  | N \[`false`\]           | When `true`, only replace the configured surface block type — preserves road/building markers.     |
@@ -19,11 +19,11 @@
 
 Each entry under `tile_sources:` is a named map with the following keys:
 
-### URL parameters
+### Tile source settings
 
 | Key         | Value Type | Required? \[`Default`\] | Description                                                                                     |
 |-------------|------------|-------------------------|-------------------------------------------------------------------------------------------------|
-| `url`       | `String`   | **Y**                   | Tile server URL template. Supports placeholder variables (see [URL parameters](#url-parameters) below). |
+| `url`       | `String`   | **Y**                   | Tile server URL template. Supports [placeholders](#url-placeholders) for dynamic values. |
 | `zoom`      | `int`      | N \[`14`\]              | Default zoom level for tile fetches. |
 | `offset`    | `map`      | N \[`x:0, z:0`\]        | Fine-tune tile alignment in block coordinates. |
 | `invert_zoom` | `boolean`  | N \[`false`\]           | Zoom system is inverted when `true`. <br>Useful when lower zoom value means higher resolution.                                                    |
