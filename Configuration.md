@@ -27,7 +27,10 @@ Each entry under `tile_sources:` is a named map with the following keys:
 | `zoom`      | `int`      | N \[`14`\]              | Default zoom level for tile fetches. |
 | `offset`    | `map`      | N \[`x:0, z:0`\]        | Fine-tune tile alignment in block coordinates. |
 | `invert_zoom` | `boolean`  | N \[`false`\]           | Zoom system is inverted when `true`. <br>Useful when lower zoom value means higher resolution.                                                    |
-| `invert_lat`  | `boolean`  | N \[`false`\]           | Latitude is inverted when `true`. It will also flip tiles vertically. <br>Useful when the tile server's Y-axis increases southward (opposite of standard Web Mercator). |
+| `flip_vert`   | `boolean`  | N \[`false`\]           | *Flip tiles vertically when true.
+| `invert_lat`  | `boolean`  | N \[`false`\]           | *Latitude is inverted when `true`. It will also flip tiles vertically. |
+
+> \* Tiles won't be "flipped" when both flip_vert and invert_lat are set to true (For nerds, think of it as an XOR gate)
 
 ### URL placeholders
 
